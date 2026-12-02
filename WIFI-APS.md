@@ -16,7 +16,7 @@ State below was verified live on 2026-10-11.
 | AP-1 | `jcg-q20-f1` | JCG Q20: MT7621, MT7915 dual-band Wi-Fi 6 | `10.0.0.201` | 25.12.5 |
 | AP-2 | `jcg-q20-f2` | JCG Q20 | `10.0.0.202` | 25.12.5 |
 | AP-3 | `jcg-q20-f3` | JCG Q20 | `10.0.0.203` | 25.12.5 |
-| AP-4 | `xiaomi-r1cl-m1` | Xiaomi MiWiFi Nano (R1CL): MT7628, 2.4 GHz only, swconfig, 64 MB | `10.0.0.210` | 25.12.6 |
+| AP-IoT-1 | `xiaomi-r1cl-iot-1` | Xiaomi MiWiFi Nano (R1CL): MT7628, 2.4 GHz only, swconfig, 64 MB | `10.0.0.210` | 25.12.6 |
 
 All four run kernel 6.12.94 (`ramips/mt7621`).
 
@@ -49,9 +49,9 @@ The mesh and STP work together like this:
 - **No failover daemon**: the link-state failover daemon in `setup-openwrt-network.sh` is only for swconfig hardware, so it isn't installed on these DSA units.
 - **STP root**: the router has been root since 2026-10-11 (`br-lan` priority 0x1000). Before that, AP-3 was root for the whole LAN, because netifd's default bridge priority (0x7fff) beats RouterOS's (0x8000), and its weekly reboot re-elected the root every Monday.
 
-## AP-4: 2.4 GHz mesh-only AP (added 2026-12-02)
+## AP-IoT-1: 2.4 GHz mesh-only AP (added 2026-12-02)
 
-`xiaomi-r1cl-m1` sits where the wired backhaul can't reach and has a weak signal to the IoT gear. Its only uplink is a **2.4 GHz 802.11s mesh** (ch 1, same mesh ID and SAE key as the 5 GHz `home-mesh`) to AP-0, which hosts a second mesh point on its 2.4 GHz radio. The interface is named `iot-mesh` on both ends because AP-0's 5 GHz mesh interface already uses the mesh name. Both carry VLANs 1/10/12 tagged on AP-0's side; the Nano uses VLANs 1 and 10. It serves only the IoT SSID, is a DHCP client on VLAN 1 and has a MikroTik reservation.
+`xiaomi-r1cl-iot-1` sits where the wired backhaul can't reach and has a weak signal to the IoT gear. Its only uplink is a **2.4 GHz 802.11s mesh** (ch 1, same mesh ID and SAE key as the 5 GHz `home-mesh`) to AP-0, which hosts a second mesh point on its 2.4 GHz radio. The interface is named `iot-mesh` on both ends because AP-0's 5 GHz mesh interface already uses the mesh name. Both carry VLANs 1/10/12 tagged on AP-0's side; the Nano uses VLANs 1 and 10. It serves only the IoT SSID, is a DHCP client on VLAN 1 and has a MikroTik reservation.
 - Its wired ports are on a separate rescue interface (`192.168.1.1/24` on `eth0.1`), not in `br-lan`: its switch filters BPDUs, so a cable plus the mesh would loop. Don't bridge them.
 - Its Wi-Fi MAC is a placeholder (`00:00:00:00:00:20`, no factory EEPROM value), which is what the reservation matches.
 - Provisioned with [`scripts/setup-openwrt-mesh-2g-ap.sh`](scripts/setup-openwrt-mesh-2g-ap.sh); AP-0 got `wireless.mesh24` plus `iot-mesh` bridge ports (backups `*.bak-mesh24`).

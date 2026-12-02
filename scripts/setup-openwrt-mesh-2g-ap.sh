@@ -10,7 +10,7 @@
 
 set -eu
 
-AP_HOSTNAME="${AP_HOSTNAME:-xiaomi-r1cl-f4}"
+AP_HOSTNAME="${AP_HOSTNAME:-xiaomi-r1cl-iot-1}"
 MESH_ID="${MESH_ID:-lotus-mesh}"
 MESH_IFNAME="${MESH_IFNAME:-iot-mesh}"
 CHANNEL_2G="${CHANNEL_2G:-1}"
