@@ -126,11 +126,11 @@ template:
         unit_of_measurement: "devices"
         icon: mdi:lan-disconnect
         state: >-
-          {% set ids = ['sensor.cb_ground_floor_power', 'sensor.cb_floor_1_power', 'sensor.cb_floor_2_power', 'sensor.meter_protector_voltage', 'sensor.grid_protector_voltage_a', 'sensor.refrigerator_power', 'sensor.mosquito_repellent_power', 'sensor.bike_charger_power', 'sensor.sonoff_1000a8b00e_rssi', 'sensor.sonoff_10014c209d_rssi', 'sensor.sonoff_1000eff333_rssi', 'sensor.luxpower_inverter_battery_battery_soc', 'climate.1b_ac', 'climate.2b_ac', 'climate.floor_1_ac', 'climate.floor_2_ac', 'remote.1b_infrared_rf', 'remote.2b_infrared'] %}
+          {% set ids = ['sensor.cb_ground_floor_power', 'sensor.cb_floor_1_power', 'sensor.cb_floor_2_power', 'sensor.meter_protector_voltage', 'sensor.grid_protector_voltage_a', 'sensor.refrigerator_power', 'sensor.mosquito_repellent_power', 'sensor.bike_charger_power', 'sensor.sonoff_1000a8b00e_rssi', 'sensor.sonoff_10014c209d_rssi', 'sensor.sonoff_1000eff333_rssi', 'sensor.luxpower_inverter_battery_battery_soc', 'climate.1b_ac', 'climate.2b_ac', 'climate.floor_1_ac', 'climate.floor_2_ac', 'remote.living_room_g_infrared_rf', 'remote.2b_infrared'] %}
           {{ ids | select('is_state', 'unavailable') | list | count }}
         attributes:
           names: >-
-            {% set ids = ['sensor.cb_ground_floor_power', 'sensor.cb_floor_1_power', 'sensor.cb_floor_2_power', 'sensor.meter_protector_voltage', 'sensor.grid_protector_voltage_a', 'sensor.refrigerator_power', 'sensor.mosquito_repellent_power', 'sensor.bike_charger_power', 'sensor.sonoff_1000a8b00e_rssi', 'sensor.sonoff_10014c209d_rssi', 'sensor.sonoff_1000eff333_rssi', 'sensor.luxpower_inverter_battery_battery_soc', 'climate.1b_ac', 'climate.2b_ac', 'climate.floor_1_ac', 'climate.floor_2_ac', 'remote.1b_infrared_rf', 'remote.2b_infrared'] %}
+            {% set ids = ['sensor.cb_ground_floor_power', 'sensor.cb_floor_1_power', 'sensor.cb_floor_2_power', 'sensor.meter_protector_voltage', 'sensor.grid_protector_voltage_a', 'sensor.refrigerator_power', 'sensor.mosquito_repellent_power', 'sensor.bike_charger_power', 'sensor.sonoff_1000a8b00e_rssi', 'sensor.sonoff_10014c209d_rssi', 'sensor.sonoff_1000eff333_rssi', 'sensor.luxpower_inverter_battery_battery_soc', 'climate.1b_ac', 'climate.2b_ac', 'climate.floor_1_ac', 'climate.floor_2_ac', 'remote.living_room_g_infrared_rf', 'remote.2b_infrared'] %}
             {{ ids | select('is_state', 'unavailable') | map('state_attr', 'friendly_name') | join(', ') }}
       - name: "Updates pending"
         unique_id: updates_pending

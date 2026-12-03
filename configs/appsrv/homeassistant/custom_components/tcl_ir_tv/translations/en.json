@@ -1,0 +1,12 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TCL TV (IR)",
+        "description": "Choose the IR hub remote that points at the TV. Keys are sent as built-in IR codes.",
+        "data": {"name": "Name", "remote": "IR hub remote"}
+      }
+    },
+    "abort": {"already_configured": "This hub is already set up."}
+  }
+}
