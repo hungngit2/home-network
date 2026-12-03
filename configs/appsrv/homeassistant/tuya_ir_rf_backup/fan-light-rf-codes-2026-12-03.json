@@ -22,6 +22,7 @@
     "timer_4h": "rf:eyJudW0iOjEsInZlciI6IjIiLCJzdHVkeV9mZXEiOiI0MzMuNTUiLCJkYXRhMCI6IjVoOFBBZjBDL1FJUEFUY0IvUUlQQWYwQ0R3SDlBamNCL1FMOUFnOEJEd0g5QXYwQ0R3RVBBZjBDL1FJUEFmMENEd0g5QWc4Qi9RSVBBZjBDRHdFUEFmMENOd0g5QWc4Qi9RSVBBZjBDL1FJUEFROEIvUUlQQWYwQy9RSVBBZjBDRHdFUEFmMENEd0g5QWc4Qi9RTDlBZzhCRHdIOUFnOEIvUUlQQWYwQ0R3SDlBamNCIiwibHYiOlswXX0="
   },
   "rf_fan_light_config_entry": {
+    "note": "Repointed 2026-12-03 from remote.1b_infrared_rf to the hub now in the Living Room (G: Infrared RF); the codes above were captured on the 1B hub.",
     "domain": "rf_fan_light",
     "title": "Kitchen Fan",
     "data": {
@@ -29,10 +30,10 @@
       "device": "fan_light",
       "name": "Kitchen Fan",
       "power_switch": "switch.fan_switch",
-      "remote": "remote.1b_infrared_rf"
+      "remote": "remote.living_room_g_infrared_rf"
     },
     "options": {},
-    "unique_id": "remote.1b_infrared_rf:fan_light",
+    "unique_id": "remote.living_room_g_infrared_rf:fan_light",
     "version": 1
   }
 }
