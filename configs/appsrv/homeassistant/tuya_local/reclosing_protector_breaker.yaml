@@ -9,6 +9,7 @@ entities:
       - id: 101
         type: boolean
         name: switch
+
   - entity: sensor
     class: energy
     dps:
@@ -19,6 +20,7 @@ entities:
         class: total_increasing
         mapping:
           - scale: 10
+
   - entity: sensor
     class: voltage
     category: diagnostic
@@ -28,6 +30,7 @@ entities:
         name: sensor
         unit: V
         class: measurement
+
   - entity: sensor
     class: current
     category: diagnostic
@@ -39,6 +42,19 @@ entities:
         class: measurement
         mapping:
           - scale: 10
+
+  - entity: sensor
+    class: power
+    category: diagnostic
+    dps:
+      - id: 107
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+        mapping:
+          - scale: 10
+
   - entity: sensor
     name: Leakage
     class: current
@@ -49,6 +65,7 @@ entities:
         name: sensor
         unit: mA
         class: measurement
+
   - entity: binary_sensor
     class: problem
     category: diagnostic
@@ -105,6 +122,7 @@ entities:
           - dps_val: 16384
             value: magnetic_interference
           - value: multiple
+
   - entity: number
     name: Leakage trip current
     class: current
@@ -118,6 +136,7 @@ entities:
         range:
           min: 10
           max: 100
+
   - entity: number
     name: Overvoltage limit
     class: voltage
@@ -130,6 +149,7 @@ entities:
         range:
           min: 150
           max: 300
+
   - entity: number
     name: Undervoltage limit
     class: voltage
@@ -142,6 +162,7 @@ entities:
         range:
           min: 80
           max: 210
+
   - entity: number
     name: Overcurrent limit
     class: current
@@ -154,6 +175,7 @@ entities:
         range:
           min: 1
           max: 99
+
   - entity: number
     name: Start delay
     class: duration
@@ -167,6 +189,7 @@ entities:
         range:
           min: 1
           max: 300
+
   - entity: switch
     name: Mute alarm
     category: config

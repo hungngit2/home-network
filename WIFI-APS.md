@@ -12,10 +12,10 @@ State below was verified live on 2026-10-11.
 
 | AP | Hostname | Model (SoC / Wi-Fi) | Address (MikroTik DHCP reservation) | OpenWrt |
 |---|---|---|---|---|
-| AP-0 | `redmi-rm2100-f0` | Redmi AC2100: MT7621, MT7603 2.4 GHz + MT7615 5 GHz, 128 MB | `10.0.0.200` | 25.12.5 |
-| AP-1 | `jcg-q20-f1` | JCG Q20: MT7621, MT7915 dual-band Wi-Fi 6 | `10.0.0.201` | 25.12.5 |
-| AP-2 | `jcg-q20-f2` | JCG Q20 | `10.0.0.202` | 25.12.5 |
-| AP-3 | `jcg-q20-f3` | JCG Q20 | `10.0.0.203` | 25.12.5 |
+| AP-0 | `redmi-rm2100-f0` | Redmi AC2100: MT7621, MT7603 2.4 GHz + MT7615 5 GHz, 128 MB | `10.0.0.200` | 25.12.6 |
+| AP-1 | `jcg-q20-f1` | JCG Q20: MT7621, MT7915 dual-band Wi-Fi 6 | `10.0.0.201` | 25.12.6 |
+| AP-2 | `jcg-q20-f2` | JCG Q20 | `10.0.0.202` | 25.12.6 |
+| AP-3 | `jcg-q20-f3` | JCG Q20 | `10.0.0.203` | 25.12.6 |
 | AP-IoT-1 | `xiaomi-r1cl-iot-1` | Xiaomi MiWiFi Nano (R1CL): MT7628, 2.4 GHz only, swconfig, 64 MB | `10.0.0.210` | 25.12.6 |
 
 All four run kernel 6.12.94 (`ramips/mt7621`).

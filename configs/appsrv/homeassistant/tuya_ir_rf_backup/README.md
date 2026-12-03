@@ -7,3 +7,7 @@
 
 Keys are removed (Tuya Access ID/Secret, hub local keys show as REDACTED). The unredacted copy is kept privately on the
 Wyse (`/opt/docker/homeassistant/config/backups/tuya_ir/`) and the Mac (`~/Backups/home-assistant/tuya_ir/`).
+
+- `fan-light-rf-codes-*.json`: the kitchen RF fan light's 16 learned 433 MHz codes as Tuya Local stores them on the 1B hub
+  (device `fan_light`, sent with `remote.send_command`), plus the `rf_fan_light` config entry. Key names are Tuya's; the
+  user's own labels differ (`power` is Power off, `fan_power` is Reverse rotation). Contains no keys.

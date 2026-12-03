@@ -1,0 +1,29 @@
+notify_phones:
+  alias: Notify phones
+  description: Single place for who gets alerts. Add or remove a phone in `phones` below.
+  mode: parallel
+  fields:
+    title:
+      description: Notification title
+      required: true
+      selector:
+        text:
+    message:
+      description: Notification body
+      required: true
+      selector:
+        text:
+          multiline: true
+  variables:
+    phones:
+      - notify.mobile_app_hung_s_iphonese2
+      - notify.mobile_app_mais_iphone16p
+  sequence:
+    - repeat:
+        for_each: "{{ phones }}"
+        sequence:
+          - action: "{{ repeat.item }}"
+            continue_on_error: true
+            data:
+              title: "{{ title }}"
+              message: "{{ message }}"
