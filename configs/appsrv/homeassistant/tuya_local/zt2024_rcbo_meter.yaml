@@ -40,9 +40,11 @@ entities:
       - id: 18
         type: integer
         name: sensor
-        unit: mA
+        unit: A
         class: measurement
         force: true
+        mapping:
+          - scale: 100
 
   - entity: sensor
     class: power

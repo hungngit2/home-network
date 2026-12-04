@@ -5,6 +5,20 @@
   "data": {
     "config": {
       "title": "Home",
+      "decluttering_templates": {
+        "power_summary": {
+          "card": {
+            "type": "custom:mushroom-template-card",
+            "primary": "[[name]]",
+            "secondary": "{{ states('sensor.[[prefix]]_power') | float(0) | round(0) }} W · {{ states('sensor.[[prefix]]_voltage') | float(0) | round(0) }} V · {{ (states('sensor.[[prefix]]_current') | float(0) / 1000) | round(2) }} A",
+            "icon": "[[icon]]",
+            "icon_color": "indigo",
+            "tap_action": {
+              "action": "none"
+            }
+          }
+        }
+      },
       "views": [
         {
           "title": "Home",
@@ -55,6 +69,20 @@
               "tap_action": {
                 "action": "navigate",
                 "navigation_path": "/energy-cost"
+              }
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.luxpower_inverter_load_power",
+              "name": "Controls",
+              "icon": "mdi:remote",
+              "show_name": true,
+              "show_state": false,
+              "show_icon": true,
+              "color": "indigo",
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/house-controls/ground"
               }
             }
           ],
@@ -143,7 +171,7 @@
                 {
                   "type": "tile",
                   "entity": "sensor.luxpower_inverter_battery_battery_soc",
-                  "name": "Battery low: grid is powering the house",
+                  "name": "Battery low",
                   "icon": "mdi:battery-alert",
                   "color": "deep-orange",
                   "grid_options": {
@@ -163,14 +191,9 @@
                   },
                   "visibility": [
                     {
-                      "condition": "numeric_state",
-                      "entity": "sensor.luxpower_inverter_battery_battery_soc",
-                      "below": 31
-                    },
-                    {
                       "condition": "state",
-                      "entity": "input_boolean.grid_outage",
-                      "state_not": "on"
+                      "entity": "binary_sensor.battery_low",
+                      "state": "on"
                     }
                   ]
                 },
@@ -227,7 +250,7 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "input_boolean.grid_outage",
+                  "entity": "binary_sensor.luxpower_inverter_grid_grid_connected",
                   "name": "Grid power outage: running on battery",
                   "icon": "mdi:transmission-tower-off",
                   "color": "red",
@@ -250,8 +273,8 @@
                   "visibility": [
                     {
                       "condition": "state",
-                      "entity": "input_boolean.grid_outage",
-                      "state": "on"
+                      "entity": "binary_sensor.luxpower_inverter_grid_grid_connected",
+                      "state": "off"
                     }
                   ]
                 },
@@ -596,9 +619,9 @@
                           "state_not": "unavailable"
                         },
                         {
-                          "condition": "numeric_state",
-                          "entity": "sensor.luxpower_inverter_battery_battery_soc",
-                          "above": 30.9
+                          "condition": "state",
+                          "entity": "binary_sensor.battery_low",
+                          "state_not": "on"
                         },
                         {
                           "condition": "state",
@@ -612,8 +635,8 @@
                         },
                         {
                           "condition": "state",
-                          "entity": "input_boolean.grid_outage",
-                          "state_not": "on"
+                          "entity": "binary_sensor.luxpower_inverter_grid_grid_connected",
+                          "state_not": "off"
                         },
                         {
                           "condition": "state",
@@ -782,67 +805,28 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "switch.grid_protector",
-                  "name": "Grid not needed",
-                  "icon": "mdi:transmission-tower-off",
-                  "color": "green",
+                  "entity": "sensor.luxpower_inverter_inverter_state",
+                  "name": "Inverter mode",
+                  "icon": "mdi:transmission-tower",
+                  "color": "primary",
                   "grid_options": {
                     "columns": 6
                   },
                   "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
+                    "action": "more-info"
                   },
                   "state_content": [
-                    "last_changed"
-                  ],
-                  "visibility": [
-                    {
-                      "condition": "state",
-                      "entity": "switch.grid_protector",
-                      "state": "off"
-                    }
+                    "state"
                   ]
                 },
                 {
                   "type": "tile",
-                  "entity": "switch.grid_protector",
-                  "name": "On grid",
-                  "icon": "mdi:transmission-tower",
-                  "color": "deep-orange",
+                  "entity": "sensor.battery_status",
+                  "name": "Battery now",
+                  "color": "green",
                   "grid_options": {
                     "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  },
-                  "state_content": [
-                    "last_changed"
-                  ],
-                  "visibility": [
-                    {
-                      "condition": "state",
-                      "entity": "switch.grid_protector",
-                      "state": "on"
-                    }
-                  ]
+                  }
                 },
                 {
                   "type": "tile",
@@ -856,35 +840,6 @@
                   "state_content": [
                     "summary"
                   ]
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.battery_runtime",
-                  "name": "Runtime",
-                  "icon": "mdi:timer-sand",
-                  "color": "green",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "visibility": [
-                    {
-                      "condition": "state",
-                      "entity": "sensor.battery_runtime",
-                      "state_not": [
-                        "unavailable",
-                        "unknown"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.battery_status",
-                  "name": "Battery now",
-                  "color": "green",
-                  "grid_options": {
-                    "columns": 12
-                  }
                 },
                 {
                   "type": "custom:home-energy-hub",
@@ -957,6 +912,44 @@
                   "grid_options": {
                     "columns": 12
                   }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.meter_protector_voltage",
+                  "name": "House voltage",
+                  "icon": "mdi:sine-wave",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.grid_protector_voltage_a",
+                  "name": "Grid voltage",
+                  "icon": "mdi:transmission-tower",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.meter_protector_current",
+                  "name": "House current"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.grid_protector_current_a",
+                  "name": "Grid current"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.terrace_meter_protector_leakage_current",
+                  "name": "House leakage"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.grid_protector_leakage_current",
+                  "name": "Grid leakage"
                 }
               ]
             },
@@ -970,315 +963,57 @@
                   "icon": "mdi:meter-electric"
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.cb_ground_floor_power",
-                  "name": "Ground floor",
-                  "icon": "mdi:home-floor-g",
-                  "color": "indigo",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.cb_floor_1_power",
-                  "name": "Floor 1",
-                  "icon": "mdi:home-floor-1",
-                  "color": "indigo",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.cb_floor_2_power",
-                  "name": "Floor 2",
-                  "icon": "mdi:home-floor-2",
-                  "color": "indigo",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.refrigerator_power",
-                  "name": "Fridge",
-                  "icon": "mdi:fridge-outline",
-                  "color": "light-blue",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.mosquito_repellent_power",
-                  "name": "Chest freezer",
-                  "icon": "mdi:fridge-industrial-outline",
-                  "color": "light-blue",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.bike_charger_power",
-                  "name": "Bike charger",
-                  "icon": "mdi:bicycle-electric",
-                  "color": "light-blue",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "visibility": [
-                {
-                  "condition": "or",
-                  "conditions": [
+                  "type": "custom:decluttering-card",
+                  "template": "power_summary",
+                  "variables": [
                     {
-                      "condition": "state",
-                      "entity": "media_player.mibox3",
-                      "state_not": [
-                        "unavailable",
-                        "off"
-                      ]
+                      "name": "Ground floor"
                     },
                     {
-                      "condition": "state",
-                      "entity": "media_player.l50p8",
-                      "state_not": [
-                        "unavailable",
-                        "off"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "cards": [
-                {
-                  "type": "heading",
-                  "heading": "Media",
-                  "heading_style": "title",
-                  "icon": "mdi:television-play"
-                },
-                {
-                  "type": "media-control",
-                  "entity": "media_player.mibox3",
-                  "grid_options": {
-                    "columns": 12
-                  },
-                  "visibility": [
-                    {
-                      "condition": "state",
-                      "entity": "media_player.mibox3",
-                      "state_not": [
-                        "unavailable",
-                        "off"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "media-control",
-                  "entity": "media_player.l50p8",
-                  "grid_options": {
-                    "columns": 12
-                  },
-                  "visibility": [
-                    {
-                      "condition": "state",
-                      "entity": "media_player.l50p8",
-                      "state_not": [
-                        "unavailable",
-                        "off"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Energy",
-          "path": "energy",
-          "icon": "mdi:lightning-bolt",
-          "type": "sections",
-          "max_columns": 3,
-          "sections": [
-            {
-              "type": "grid",
-              "column_span": 3,
-              "cards": [
-                {
-                  "type": "custom:home-energy-hub",
-                  "theme": "diorama",
-                  "dark_mode": "auto",
-                  "language": "en",
-                  "weather_entity": "weather.forecast_home",
-                  "battery_capacity": 16.08,
-                  "battery_min_soc": 10,
-                  "entities": {
-                    "solar_power": "sensor.luxpower_inverter_pv_pv_power",
-                    "load_power": "sensor.luxpower_inverter_load_power",
-                    "battery_charge_power": "sensor.luxpower_inverter_battery_battery_charge_power",
-                    "battery_discharge_power": "sensor.luxpower_inverter_battery_battery_discharge_power",
-                    "battery_soc": "sensor.luxpower_inverter_battery_battery_soc",
-                    "grid_import_power": "sensor.luxpower_inverter_grid_power_from_grid",
-                    "grid_export_power": "sensor.luxpower_inverter_grid_power_to_grid",
-                    "solar_energy": "sensor.luxpower_inverter_pv_pv_energy_today",
-                    "load_energy": "sensor.luxpower_inverter_home_consumption_today_calculated",
-                    "grid_import_energy": "sensor.luxpower_inverter_grid_energy_from_grid_today",
-                    "grid_export_energy": "sensor.luxpower_inverter_grid_energy_to_grid_today",
-                    "battery_charge_energy": "sensor.luxpower_inverter_charge_energy_today",
-                    "battery_discharge_energy": "sensor.luxpower_inverter_discharge_energy_today",
-                    "battery_temperature": "sensor.luxpower_inverter_battery_bms_max_cell_temperature",
-                    "battery_voltage": "sensor.luxpower_inverter_battery_battery_voltage",
-                    "battery_current": "sensor.luxpower_inverter_battery_bms_battery_current",
-                    "pv1_power": "sensor.luxpower_inverter_pv_pv1_power",
-                    "pv1_voltage": "sensor.luxpower_inverter_pv_pv1_voltage",
-                    "pv1_current": "sensor.luxpower_inverter_pv_pv1_current",
-                    "pv2_power": "sensor.luxpower_inverter_pv_pv2_power",
-                    "pv2_voltage": "sensor.luxpower_inverter_pv_pv2_voltage",
-                    "pv2_current": "sensor.luxpower_inverter_pv_pv2_current"
-                  },
-                  "consumers": [
-                    {
-                      "name": "Ground floor",
-                      "power": "sensor.cb_ground_floor_power",
-                      "energy": "sensor.ground_floor_energy_kwh"
+                      "prefix": "cb_ground_floor"
                     },
                     {
-                      "name": "Floor 1",
-                      "power": "sensor.cb_floor_1_power",
-                      "energy": "sensor.floor_1_energy_kwh"
-                    },
-                    {
-                      "name": "Floor 2",
-                      "power": "sensor.cb_floor_2_power",
-                      "energy": "sensor.floor_2_energy_kwh"
+                      "icon": "mdi:home-floor-g"
                     }
                   ],
                   "grid_options": {
-                    "columns": "full"
-                  },
-                  "inverter_details": [
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "template": "power_summary",
+                  "variables": [
                     {
-                      "entity": "sensor.luxpower_inverter_inverter_state",
-                      "name": "Mode"
+                      "name": "Floor 1"
                     },
                     {
-                      "entity": "sensor.luxpower_inverter_radiator_temperature",
-                      "name": "Temperature"
+                      "prefix": "cb_floor_1"
                     },
                     {
-                      "entity": "sensor.luxpower_inverter_load_percentage",
-                      "name": "Load"
-                    },
-                    {
-                      "entity": "sensor.luxpower_inverter_eps_eps_voltage",
-                      "name": "Output voltage"
+                      "icon": "mdi:home-floor-1"
                     }
                   ],
-                  "wide": true,
-                  "show_insights": true,
-                  "co2_factor": 0.68,
-                  "currency": "₫",
-                  "periods": [
-                    "today",
-                    "3d",
-                    "7d",
-                    "month",
-                    "last_month",
-                    "year",
-                    "all"
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "template": "power_summary",
+                  "variables": [
+                    {
+                      "name": "Floor 2"
+                    },
+                    {
+                      "prefix": "cb_floor_2"
+                    },
+                    {
+                      "icon": "mdi:home-floor-2"
+                    }
                   ],
-                  "pv_capacity": 5.145,
-                  "pv_panels": 9,
-                  "panels_per_string": [
-                    6,
-                    3
-                  ],
-                  "panels_average": "per_string",
-                  "colors": {
-                    "solar": "#ffc107",
-                    "load": "#2196f3",
-                    "grid": "#ff5722",
-                    "battery": "#4caf50"
-                  },
-                  "sections": [
-                    "flow",
-                    "today",
-                    "sources",
-                    "inverter",
-                    "forecast",
-                    "pv_forecast",
-                    "energy",
-                    "consumers",
-                    "insights",
-                    "comparison",
-                    "panels"
-                  ],
-                  "collapsible": true,
-                  "collapsed": [
-                    "comparison",
-                    "panels"
-                  ],
-                  "title": "House 39",
-                  "pv_forecast": {
-                    "today": "sensor.house_39_pv_open_meteo_energy_production_today",
-                    "remaining": "sensor.house_39_pv_open_meteo_energy_production_today_remaining",
-                    "days": [
-                      "sensor.house_39_pv_open_meteo_energy_production_tomorrow",
-                      "sensor.house_39_pv_open_meteo_energy_production_d2",
-                      "sensor.house_39_pv_open_meteo_energy_production_d3",
-                      "sensor.house_39_pv_open_meteo_energy_production_d4"
-                    ],
-                    "hourly": true
-                  },
-                  "inverter_power_rating": 6.5,
-                  "diorama_style": "classic",
-                  "ev": {
-                    "power": "sensor.bike_charger_power",
-                    "name": "Bike charger"
+                  "grid_options": {
+                    "columns": 6
                   }
                 }
               ]
@@ -1435,129 +1170,146 @@
           ]
         },
         {
-          "title": "Equipment",
-          "path": "equipment",
+          "title": "Energy",
+          "path": "energy",
           "icon": "mdi:solar-power-variant",
           "type": "sections",
-          "max_columns": 3,
           "sections": [
             {
               "type": "grid",
+              "column_span": 3,
               "cards": [
                 {
-                  "type": "heading",
-                  "heading": "Battery",
-                  "heading_style": "title",
-                  "icon": "mdi:home-battery"
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_battery_soc",
-                  "name": "Charge",
-                  "icon": "mdi:battery-high",
-                  "color": "green",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.battery_energy_left",
-                  "name": "Energy left",
-                  "icon": "mdi:battery-clock",
-                  "color": "green",
-                  "grid_options": {
-                    "columns": 6
+                  "type": "custom:home-energy-hub",
+                  "theme": "diorama",
+                  "dark_mode": "auto",
+                  "language": "en",
+                  "weather_entity": "weather.forecast_home",
+                  "battery_capacity": 16.08,
+                  "battery_min_soc": 10,
+                  "entities": {
+                    "solar_power": "sensor.luxpower_inverter_pv_pv_power",
+                    "load_power": "sensor.luxpower_inverter_load_power",
+                    "battery_charge_power": "sensor.luxpower_inverter_battery_battery_charge_power",
+                    "battery_discharge_power": "sensor.luxpower_inverter_battery_battery_discharge_power",
+                    "battery_soc": "sensor.luxpower_inverter_battery_battery_soc",
+                    "grid_import_power": "sensor.luxpower_inverter_grid_power_from_grid",
+                    "grid_export_power": "sensor.luxpower_inverter_grid_power_to_grid",
+                    "solar_energy": "sensor.luxpower_inverter_pv_pv_energy_today",
+                    "load_energy": "sensor.luxpower_inverter_home_consumption_today_calculated",
+                    "grid_import_energy": "sensor.luxpower_inverter_grid_energy_from_grid_today",
+                    "grid_export_energy": "sensor.luxpower_inverter_grid_energy_to_grid_today",
+                    "battery_charge_energy": "sensor.luxpower_inverter_charge_energy_today",
+                    "battery_discharge_energy": "sensor.luxpower_inverter_discharge_energy_today",
+                    "battery_temperature": "sensor.luxpower_inverter_battery_bms_max_cell_temperature",
+                    "battery_voltage": "sensor.luxpower_inverter_battery_battery_voltage",
+                    "battery_current": "sensor.luxpower_inverter_battery_bms_battery_current",
+                    "pv1_power": "sensor.luxpower_inverter_pv_pv1_power",
+                    "pv1_voltage": "sensor.luxpower_inverter_pv_pv1_voltage",
+                    "pv1_current": "sensor.luxpower_inverter_pv_pv1_current",
+                    "pv2_power": "sensor.luxpower_inverter_pv_pv2_power",
+                    "pv2_voltage": "sensor.luxpower_inverter_pv_pv2_voltage",
+                    "pv2_current": "sensor.luxpower_inverter_pv_pv2_current"
                   },
-                  "state_content": [
-                    "summary"
-                  ]
-                },
-                {
-                  "type": "custom:battery-report-card",
-                  "title": "Battery report",
-                  "rated_kwh": 16.08,
-                  "night_start": 18,
-                  "night_end": 6,
+                  "consumers": [
+                    {
+                      "name": "Ground floor",
+                      "power": "sensor.cb_ground_floor_power",
+                      "energy": "sensor.ground_floor_energy_kwh"
+                    },
+                    {
+                      "name": "Floor 1",
+                      "power": "sensor.cb_floor_1_power",
+                      "energy": "sensor.floor_1_energy_kwh"
+                    },
+                    {
+                      "name": "Floor 2",
+                      "power": "sensor.cb_floor_2_power",
+                      "energy": "sensor.floor_2_energy_kwh"
+                    }
+                  ],
                   "grid_options": {
                     "columns": "full"
-                  }
-                },
-                {
-                  "type": "heading",
-                  "heading": "Details",
-                  "heading_style": "subtitle"
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_battery_voltage",
-                  "name": "Voltage",
-                  "icon": "mdi:current-dc",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_bms_cell_difference",
-                  "name": "Cell imbalance",
-                  "icon": "mdi:scale-unbalanced",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_bms_min_cell_voltage",
-                  "name": "Cell voltage (min)",
-                  "icon": "mdi:battery-minus-variant",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_bms_max_cell_voltage",
-                  "name": "Cell voltage (max)",
-                  "icon": "mdi:battery-plus-variant",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_bms_min_cell_temperature",
-                  "name": "Cell temp (min)",
-                  "icon": "mdi:thermometer-low",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_bms_max_cell_temperature",
-                  "name": "Cell temp (max)",
-                  "icon": "mdi:thermometer-high",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_bms_battery_current",
-                  "name": "Current (−: out)",
-                  "icon": "mdi:current-dc",
-                  "grid_options": {
-                    "columns": 6
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.luxpower_inverter_battery_bms_cycle_count",
-                  "name": "Cycles",
-                  "icon": "mdi:counter",
-                  "grid_options": {
-                    "columns": 6
+                  },
+                  "inverter_details": [
+                    {
+                      "entity": "sensor.luxpower_inverter_inverter_state",
+                      "name": "Mode"
+                    },
+                    {
+                      "entity": "sensor.luxpower_inverter_radiator_temperature",
+                      "name": "Temperature"
+                    },
+                    {
+                      "entity": "sensor.luxpower_inverter_load_percentage",
+                      "name": "Load"
+                    },
+                    {
+                      "entity": "sensor.luxpower_inverter_eps_eps_voltage",
+                      "name": "Output voltage"
+                    }
+                  ],
+                  "wide": true,
+                  "show_insights": true,
+                  "co2_factor": 0.68,
+                  "currency": "₫",
+                  "periods": [
+                    "today",
+                    "3d",
+                    "7d",
+                    "month",
+                    "last_month",
+                    "year",
+                    "all"
+                  ],
+                  "pv_capacity": 5.145,
+                  "pv_panels": 9,
+                  "panels_per_string": [
+                    6,
+                    3
+                  ],
+                  "panels_average": "per_string",
+                  "colors": {
+                    "solar": "#ffc107",
+                    "load": "#2196f3",
+                    "grid": "#ff5722",
+                    "battery": "#4caf50"
+                  },
+                  "sections": [
+                    "flow",
+                    "today",
+                    "sources",
+                    "inverter",
+                    "forecast",
+                    "pv_forecast",
+                    "energy",
+                    "consumers",
+                    "insights",
+                    "comparison",
+                    "panels"
+                  ],
+                  "collapsible": true,
+                  "collapsed": [
+                    "comparison",
+                    "panels"
+                  ],
+                  "title": "House 39",
+                  "pv_forecast": {
+                    "today": "sensor.house_39_pv_open_meteo_energy_production_today",
+                    "remaining": "sensor.house_39_pv_open_meteo_energy_production_today_remaining",
+                    "days": [
+                      "sensor.house_39_pv_open_meteo_energy_production_tomorrow",
+                      "sensor.house_39_pv_open_meteo_energy_production_d2",
+                      "sensor.house_39_pv_open_meteo_energy_production_d3",
+                      "sensor.house_39_pv_open_meteo_energy_production_d4"
+                    ],
+                    "hourly": true
+                  },
+                  "inverter_power_rating": 6.5,
+                  "diorama_style": "classic",
+                  "ev": {
+                    "power": "sensor.bike_charger_power",
+                    "name": "Bike charger"
                   }
                 }
               ]
@@ -1660,6 +1412,16 @@
                 },
                 {
                   "type": "tile",
+                  "entity": "sensor.luxpower_inverter_grid_grid_voltage",
+                  "name": "Grid voltage"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_grid_grid_frequency",
+                  "name": "Grid frequency"
+                },
+                {
+                  "type": "tile",
                   "entity": "sensor.luxpower_inverter_active_fault_text",
                   "name": "Faults",
                   "icon": "mdi:alert-octagon-outline",
@@ -1711,190 +1473,137 @@
               "cards": [
                 {
                   "type": "heading",
-                  "heading": "Breakers & plugs",
+                  "heading": "Battery",
                   "heading_style": "title",
-                  "icon": "mdi:electric-switch"
+                  "icon": "mdi:home-battery"
                 },
                 {
-                  "type": "markdown",
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_battery_battery_soc",
+                  "name": "Charge",
+                  "icon": "mdi:battery-high",
+                  "color": "green",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.battery_energy_left",
+                  "name": "Energy left",
+                  "icon": "mdi:battery-clock",
+                  "color": "green",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "state_content": [
+                    "summary"
+                  ]
+                },
+                {
+                  "type": "custom:battery-report-card",
+                  "title": "Battery report",
+                  "rated_kwh": 16.08,
+                  "night_start": 18,
+                  "night_end": 6,
                   "grid_options": {
                     "columns": "full"
-                  },
-                  "content": "**Floor breakers are status only.** They feed the router, Wi-Fi and this server; switching one off from here could take the network down with no remote way back."
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.cb_ground_floor_power",
-                  "name": "Ground floor",
-                  "icon": "mdi:home-floor-g",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.cb_floor_1_power",
-                  "name": "Floor 1 (network)",
-                  "icon": "mdi:home-floor-1",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.cb_floor_2_power",
-                  "name": "Floor 2",
-                  "icon": "mdi:home-floor-2",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "switch.sonoff_1000a8b00e",
-                  "name": "Network relay",
-                  "icon": "mdi:router-network",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "switch.grid_protector",
-                  "name": "Grid fallback",
-                  "icon": "mdi:transmission-tower",
-                  "color": "deep-orange",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
-                  }
-                },
-                {
-                  "type": "tile",
-                  "entity": "switch.mosquito_repellent",
-                  "name": "Chest freezer plug",
-                  "icon": "mdi:fridge-industrial",
-                  "color": "light-blue",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "icon_tap_action": {
-                    "action": "none"
-                  },
-                  "hold_action": {
-                    "action": "none"
-                  },
-                  "double_tap_action": {
-                    "action": "none"
                   }
                 },
                 {
                   "type": "heading",
-                  "heading": "Electrical health",
+                  "heading": "Details",
                   "heading_style": "subtitle"
                 },
                 {
                   "type": "tile",
-                  "entity": "sensor.meter_protector_temperature",
-                  "name": "Meter box temp",
-                  "icon": "mdi:thermometer",
-                  "color": "orange",
+                  "entity": "sensor.luxpower_inverter_battery_battery_voltage",
+                  "name": "Voltage",
+                  "icon": "mdi:current-dc",
                   "grid_options": {
                     "columns": 6
                   }
                 },
                 {
                   "type": "tile",
-                  "entity": "sensor.grid_protector_leakage_current",
-                  "name": "Leakage current",
-                  "icon": "mdi:flash-alert",
+                  "entity": "sensor.luxpower_inverter_battery_battery_flow",
+                  "name": "Power",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_battery_bms_battery_current",
+                  "name": "Current (−: out)",
+                  "icon": "mdi:current-dc",
                   "grid_options": {
                     "columns": 6
                   }
                 },
                 {
                   "type": "tile",
-                  "entity": "sensor.meter_protector_voltage",
-                  "name": "House voltage",
-                  "icon": "mdi:sine-wave",
+                  "entity": "sensor.luxpower_inverter_battery_bms_cycle_count",
+                  "name": "Cycles",
+                  "icon": "mdi:counter",
                   "grid_options": {
                     "columns": 6
                   }
                 },
                 {
                   "type": "tile",
-                  "entity": "sensor.grid_protector_voltage_a",
-                  "name": "Grid voltage",
-                  "icon": "mdi:transmission-tower",
+                  "entity": "sensor.luxpower_inverter_battery_bms_min_cell_voltage",
+                  "name": "Cell voltage (min)",
+                  "icon": "mdi:battery-minus-variant",
                   "grid_options": {
                     "columns": 6
                   }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_battery_bms_max_cell_voltage",
+                  "name": "Cell voltage (max)",
+                  "icon": "mdi:battery-plus-variant",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_battery_bms_min_cell_temperature",
+                  "name": "Cell temp (min)",
+                  "icon": "mdi:thermometer-low",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_battery_bms_max_cell_temperature",
+                  "name": "Cell temp (max)",
+                  "icon": "mdi:thermometer-high",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_battery_bms_cell_difference",
+                  "name": "Cell imbalance",
+                  "icon": "mdi:scale-unbalanced",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_battery_bms_charge_voltage_reference",
+                  "name": "Requested Charge"
                 }
               ]
             }
-          ]
+          ],
+          "max_columns": 3,
+          "cards": []
         },
         {
           "title": "Automations",
@@ -2017,6 +1726,14 @@
                   },
                   "double_tap_action": {
                     "action": "none"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.luxpower_inverter_inverter_state",
+                  "name": "Inverter State",
+                  "grid_options": {
+                    "columns": 12
                   }
                 }
               ]

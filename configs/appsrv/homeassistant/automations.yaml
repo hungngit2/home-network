@@ -1,6 +1,7 @@
 - id: '1781580392967'
-  alias: Bike Overcharge Cutoff
-  description: Turn off bike charger when power drops below 10W for 1 minute.
+  alias: 'Bike Battery Full: Cut Off Charger'
+  description: 'Bike battery is full when charger power stays below 10 W for 1 minute:
+    turn off the charger and notify.'
   triggers:
   - type: power
     device_id: 01523d6cb975fbc9ef844ed4331409d4
@@ -18,6 +19,11 @@
     device_id: 01523d6cb975fbc9ef844ed4331409d4
     entity_id: 2cc28aefed6d2ddd22cc970e48a0e9ac
     domain: switch
+  - action: script.notify_phones
+    continue_on_error: true
+    data:
+      title: Bike battery full
+      message: Bike battery is full. Charger turned off automatically.
   mode: single
 - id: luxpower_offgrid_close_grid_protector_30pct
   alias: 'Solar Off-Grid: Close Grid Protector at <= 30% SOC'
@@ -76,22 +82,25 @@
   mode: single
 - id: alert_low_battery_soc
   alias: 'Alert: Low Battery SOC'
-  description: Send notification when battery drops to 35% or lower.
+  description: Send notification when battery drops to or below the inverter Low SOC
+    Alarm.
   triggers:
-  - trigger: numeric_state
-    entity_id:
-    - sensor.luxpower_inverter_battery_battery_soc
-    below: 36
+  - trigger: state
+    entity_id: binary_sensor.battery_low
+    from: 'off'
+    to: 'on'
   actions:
   - action: script.notify_phones
     data:
       title: Low Battery Warning
-      message: Battery is at {{ states('sensor.luxpower_inverter_battery_battery_soc') }}%. Grid fallback
-        closes at 30%.
+      message: Battery is at {{ states('sensor.luxpower_inverter_battery_battery_soc')
+        }}% (at or below {{ states('number.luxpower_inverter_battery_battery_low_soc_alarm')
+        | int(15) }}% alarm threshold).
+    continue_on_error: true
   mode: single
 - id: alert_grid_protector_closed
   alias: 'Alert: Grid Protector Engaged'
-  description: Send notification when grid fallback breaker turns on.
+  description: Send notification when grid protector breaker turns on.
   triggers:
   - trigger: state
     entity_id: switch.grid_protector
@@ -100,9 +109,11 @@
   actions:
   - action: script.notify_phones
     data:
-      title: Grid Fallback Active
-      message: House is now on grid power. Battery {{ states('sensor.luxpower_inverter_battery_battery_soc')
-        }}%, load {{ states('sensor.luxpower_inverter_load_power') | int(0) }} W of 6500 W.
+      title: Grid Protector Closed
+      message: Grid protector breaker turned on. Battery {{ states('sensor.luxpower_inverter_battery_battery_soc')
+        }}%, load {{ states('sensor.luxpower_inverter_load_power') | int(0) }} W of
+        6500 W.
+    continue_on_error: true
   mode: single
 - id: alert_inverter_fault
   alias: 'Alert: Inverter Fault or Warning'
@@ -120,7 +131,13 @@
     for:
       seconds: 30
   actions:
-  - action: script.notify_phones
+  - action: notify.mobile_app_hung_s_iphonese2
+    data:
+      title: Inverter Alert
+      message: '{{ trigger.to_state.name }}: {{ trigger.to_state.state }}'
+    continue_on_error: true
+  - action: notify.mobile_app_mais_iphone16p
+    continue_on_error: true
     data:
       title: Inverter Alert
       message: '{{ trigger.to_state.name }}: {{ trigger.to_state.state }}'
@@ -141,15 +158,23 @@
     entity_id: sensor.luxpower_inverter_battery_battery_soc
     state: unavailable
   actions:
-  - action: script.notify_phones
+  - action: notify.mobile_app_hung_s_iphonese2
     data:
       title: Inverter Offline
-      message: No data from the LuxPower inverter for 10 minutes. Check the dongle and network.
+      message: No data from the LuxPower inverter for 10 minutes. Check the dongle
+        and network.
+    continue_on_error: true
+  - action: notify.mobile_app_mais_iphone16p
+    continue_on_error: true
+    data:
+      title: Inverter Offline
+      message: No data from the LuxPower inverter for 10 minutes. Check the dongle
+        and network.
   mode: single
 - id: grid_assist_high_load_close
   alias: 'Solar Off-Grid: Close Grid Protector on high load'
-  description: 'Inverter is 6.5 kW: connect the grid when the home load stays above 5.5 kW so grid and
-    inverter share it (Take Load Together).'
+  description: 'Inverter is 6.5 kW: connect the grid when the home load stays above
+    5.5 kW so grid and inverter share it (Take Load Together).'
   triggers:
   - trigger: numeric_state
     entity_id: sensor.luxpower_inverter_load_power
@@ -171,8 +196,8 @@
   mode: single
 - id: grid_assist_high_load_release
   alias: 'Solar Off-Grid: Open Grid Protector after high load'
-  description: Disconnect the grid again once the load has stayed below 4 kW for 5 minutes, but only if
-    the battery is above the 40% fallback level.
+  description: Disconnect the grid again once the load has stayed below 4 kW for 5
+    minutes, but only if the battery is above the 40% fallback level.
   triggers:
   - trigger: numeric_state
     entity_id: sensor.luxpower_inverter_load_power
@@ -197,62 +222,49 @@
   mode: single
 - id: alert_grid_outage
   alias: 'Alert: Grid Power Outage'
-  description: 'EVN supply lost: the grid protector (supply side) reads under 150 V for 1 min, or is offline
-    for 5 min (longer than an HA restart).'
+  description: 'EVN supply lost: inverter grid disconnected for 1 minute.'
   triggers:
-  - trigger: numeric_state
-    entity_id: sensor.grid_protector_voltage_a
-    below: 150
+  - trigger: state
+    entity_id: binary_sensor.luxpower_inverter_grid_grid_connected
+    from: 'on'
+    to: 'off'
     for:
       minutes: 1
-  - trigger: state
-    entity_id: sensor.grid_protector_voltage_a
-    to: unavailable
-    for:
-      minutes: 5
-  conditions:
-  - condition: state
-    entity_id: input_boolean.grid_outage
-    state: 'off'
+  conditions: []
   actions:
-  - action: input_boolean.turn_on
-    target:
-      entity_id: input_boolean.grid_outage
   - action: script.notify_phones
+    continue_on_error: true
     data:
       title: Grid power outage
       message: 'EVN power is off. The house runs on battery: {{ states(''sensor.luxpower_inverter_battery_battery_soc'')
         }}%{% if has_value(''sensor.battery_runtime'') %}, about {{ states(''sensor.battery_runtime'')
-        }} h to {{ states(''number.luxpower_inverter_battery_off_grid_cut_off_soc'') | int(10) }}%{% endif
-        %}. The grid fallback cannot help until power returns.'
+        }} h to {{ states(''number.luxpower_inverter_battery_off_grid_cut_off_soc'')
+        | int(10) }}%{% endif %}.'
   mode: single
 - id: alert_grid_restored
   alias: 'Alert: Grid Power Restored'
-  description: 'EVN supply back: the grid protector reads over 190 V for 2 minutes after an outage alert.'
+  description: 'EVN supply back: inverter grid connected for 2 minutes.'
   triggers:
-  - trigger: numeric_state
-    entity_id: sensor.grid_protector_voltage_a
-    above: 190
+  - trigger: state
+    entity_id: binary_sensor.luxpower_inverter_grid_grid_connected
+    from: 'off'
+    to: 'on'
     for:
       minutes: 2
-  conditions:
-  - condition: state
-    entity_id: input_boolean.grid_outage
-    state: 'on'
+  conditions: []
   actions:
-  - action: input_boolean.turn_off
-    target:
-      entity_id: input_boolean.grid_outage
   - action: script.notify_phones
+    continue_on_error: true
     data:
       title: Grid power restored
-      message: EVN power is back ({{ states('sensor.grid_protector_voltage_a') | int(0) }} V). Battery
-        {{ states('sensor.luxpower_inverter_battery_battery_soc') }}%.
+      message: EVN power is back ({{ states('sensor.grid_protector_voltage_a') | int(0)
+        }} V). Battery {{ states('sensor.luxpower_inverter_battery_battery_soc') }}%.
   mode: single
 - id: kitchen_fan_speed_on_switch
   alias: Kitchen fan speed when the switch turns on
-  description: The fan boots in an unknown state when its wall switch turns on, so send the speed (default
-    2) over local RF through the 1B hub, then once more in case the first was missed.
+  description: The fan boots in an unknown state when its wall switch turns on, so
+    send the speed (default 2) over local RF through the 1B hub, then once more in
+    case the first was missed.
   triggers:
   - trigger: state
     entity_id: switch.fan_switch
@@ -261,8 +273,8 @@
   conditions: []
   actions:
   - variables:
-      percentage: '{{ ((state_attr(''fan.kitchen_fan'', ''next_speed'') | int(2)) * 100 / 6) | round(0)
-        }}'
+      percentage: '{{ ((state_attr(''fan.kitchen_fan'', ''next_speed'') | int(2))
+        * 100 / 6) | round(0) }}'
   - delay:
       seconds: 2
   - action: fan.turn_on

@@ -10,6 +10,15 @@ entities:
         type: boolean
         name: switch
 
+  - entity: switch
+    name: Secondary switch
+    category: config
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+        optional: true
+
   - entity: sensor
     class: energy
     dps:
@@ -18,6 +27,20 @@ entities:
         name: sensor
         unit: kWh
         class: total_increasing
+        mapping:
+          - scale: 10
+
+  - entity: sensor
+    name: Balance of energy
+    class: energy
+    category: diagnostic
+    dps:
+      - id: 112
+        type: integer
+        name: sensor
+        unit: kWh
+        class: measurement
+        optional: true
         mapping:
           - scale: 10
 
@@ -47,13 +70,34 @@ entities:
     class: power
     category: diagnostic
     dps:
-      - id: 107
+      - id: 106
         type: integer
         name: sensor
         unit: W
         class: measurement
         mapping:
           - scale: 10
+            value_template: "{{ (value * dp_108 * 0.965) | round(1) }}"
+      - id: 108
+        type: integer
+        name: dp_108
+
+  - entity: sensor
+    name: Apparent power
+    class: apparent_power
+    category: diagnostic
+    dps:
+      - id: 106
+        type: integer
+        name: sensor
+        unit: VA
+        class: measurement
+        mapping:
+          - scale: 10
+            value_template: "{{ (value * dp_108) | round(1) }}"
+      - id: 108
+        type: integer
+        name: dp_108
 
   - entity: sensor
     name: Leakage
@@ -133,6 +177,7 @@ entities:
         type: integer
         name: value
         unit: mA
+        optional: true
         range:
           min: 10
           max: 100
@@ -146,6 +191,7 @@ entities:
         type: integer
         name: value
         unit: V
+        optional: true
         range:
           min: 150
           max: 300
@@ -159,6 +205,7 @@ entities:
         type: integer
         name: value
         unit: V
+        optional: true
         range:
           min: 80
           max: 210
@@ -172,6 +219,7 @@ entities:
         type: integer
         name: value
         unit: A
+        optional: true
         range:
           min: 1
           max: 99
@@ -186,6 +234,7 @@ entities:
         type: integer
         name: value
         unit: s
+        optional: true
         range:
           min: 1
           max: 300
@@ -198,3 +247,4 @@ entities:
       - id: 111
         type: boolean
         name: switch
+        optional: true
