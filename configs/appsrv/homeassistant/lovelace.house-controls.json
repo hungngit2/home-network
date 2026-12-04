@@ -9,7 +9,8 @@
         "icon": "[[icon]]",
         "icon_color": "indigo",
         "tap_action": {
-          "action": "none"
+          "action": "navigate",
+          "navigation_path": "/lovelace/home"
         }
       }
     }
@@ -587,20 +588,6 @@
       "max_columns": 3,
       "badges": [
         {
-          "type": "entity",
-          "entity": "sensor.luxpower_inverter_load_power",
-          "name": "Home",
-          "icon": "mdi:home",
-          "show_name": true,
-          "show_state": false,
-          "show_icon": true,
-          "color": "primary",
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/home"
-          }
-        },
-        {
           "type": "custom:decluttering-card",
           "template": "power_summary",
           "variables": [
@@ -616,9 +603,14 @@
           ],
           "grid_options": {
             "columns": 6
+          },
+          "tap_action": {
+            "action": "navigate",
+            "navigation_path": "/lovelace/home"
           }
         }
-      ]
+      ],
+      "header": {}
     },
     {
       "type": "sections",
@@ -759,20 +751,6 @@
       "max_columns": 3,
       "badges": [
         {
-          "type": "entity",
-          "entity": "sensor.luxpower_inverter_load_power",
-          "name": "Home",
-          "icon": "mdi:home",
-          "show_name": true,
-          "show_state": false,
-          "show_icon": true,
-          "color": "primary",
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/home"
-          }
-        },
-        {
           "type": "custom:decluttering-card",
           "template": "power_summary",
           "variables": [
@@ -788,6 +766,10 @@
           ],
           "grid_options": {
             "columns": 6
+          },
+          "tap_action": {
+            "action": "navigate",
+            "navigation_path": "/lovelace/home"
           }
         }
       ]
@@ -931,20 +913,6 @@
       "max_columns": 3,
       "badges": [
         {
-          "type": "entity",
-          "entity": "sensor.luxpower_inverter_load_power",
-          "name": "Home",
-          "icon": "mdi:home",
-          "show_name": true,
-          "show_state": false,
-          "show_icon": true,
-          "color": "primary",
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/home"
-          }
-        },
-        {
           "type": "custom:decluttering-card",
           "template": "power_summary",
           "variables": [
@@ -960,6 +928,10 @@
           ],
           "grid_options": {
             "columns": 6
+          },
+          "tap_action": {
+            "action": "navigate",
+            "navigation_path": "/lovelace/home"
           }
         }
       ]
@@ -984,22 +956,7 @@
       "top_margin": true,
       "cards": [],
       "max_columns": 3,
-      "badges": [
-        {
-          "type": "entity",
-          "entity": "sensor.luxpower_inverter_load_power",
-          "name": "Home",
-          "icon": "mdi:home",
-          "show_name": true,
-          "show_state": false,
-          "show_icon": true,
-          "color": "primary",
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/home"
-          }
-        }
-      ]
+      "badges": []
     }
   ]
 }
