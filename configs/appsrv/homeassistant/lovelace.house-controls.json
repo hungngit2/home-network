@@ -1,962 +1,1011 @@
 {
-  "title": "Controls",
-  "decluttering_templates": {
-    "power_summary": {
-      "card": {
-        "type": "custom:mushroom-template-card",
-        "primary": "[[name]]",
-        "secondary": "{{ states('sensor.[[prefix]]_power') | float(0) | round(2) }} W - {{ states('sensor.[[prefix]]_voltage') | float(0) | round(2) }} V - {{ (states('sensor.[[prefix]]_current') | float(0) / 1000) | round(2) }} A",
-        "icon": "[[icon]]",
-        "icon_color": "indigo",
-        "tap_action": {
-          "action": "navigate",
-          "navigation_path": "/lovelace/home"
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.house_controls",
+  "data": {
+    "config": {
+      "title": "Controls",
+      "decluttering_templates": {
+        "power_summary": {
+          "card": {
+            "type": "custom:mushroom-template-card",
+            "primary": "[[name]]",
+            "secondary": "{{ states('sensor.[[prefix]]_power') | float(0) | round(2) }} W - {{ states('sensor.[[prefix]]_voltage') | float(0) | round(2) }} V - {{ (states('sensor.[[prefix]]_current') | float(0) / 1000) | round(2) }} A",
+            "icon": "[[icon]]",
+            "icon_color": "indigo",
+            "tap_action": {
+              "action": "navigate",
+              "navigation_path": "/lovelace/home"
+            }
+          }
         }
-      }
-    }
-  },
-  "views": [
-    {
-      "title": "Ground",
-      "path": "ground",
-      "icon": "mdi:home-floor-g",
-      "type": "sections",
-      "sections": [
+      },
+      "views": [
         {
-          "type": "grid",
-          "cards": [
+          "title": "Ground",
+          "path": "ground",
+          "icon": "mdi:home-floor-g",
+          "type": "sections",
+          "sections": [
             {
-              "type": "heading",
-              "heading": "Kitchen",
-              "heading_style": "title",
-              "icon": "mdi:silverware-fork-knife"
-            },
-            {
-              "type": "custom:expander-card",
-              "storage-id": "kitchen-fan-light-card",
-              "grid_options": {
-                "columns": 12
-              },
-              "expanded": false,
-              "title-card-clickable": true,
-              "gap": "0em",
-              "padding": "0em",
-              "child-padding": "1.5em 0em 0em 0em",
-              "title-card": {
-                "type": "heading",
-                "heading": "Fan Light",
-                "heading_style": "title",
-                "icon": "mdi:ceiling-fan-light",
-                "badges": [
-                  {
-                    "type": "entity",
-                    "entity": "fan.kitchen_fan",
-                    "show_state": true,
-                    "show_icon": false,
-                    "state_content": "percentage"
-                  }
-                ],
-                "card_mod": {
-                  "style": ":host {\n  display: block;\n  padding: 28px 8px 16px 8px;\n}\n"
-                }
-              },
+              "type": "grid",
               "cards": [
                 {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "condition": "state",
-                      "entity": "fan.kitchen_fan",
-                      "state": "off"
-                    }
-                  ],
-                  "card": {
-                    "type": "custom:mushroom-fan-card",
-                    "entity": "fan.kitchen_fan",
-                    "name": "Fan off · slide to start",
-                    "secondary_info": "none",
-                    "fill_container": true,
-                    "icon_animation": true,
-                    "show_percentage_control": true,
-                    "show_direction_control": true,
-                    "collapsible_controls": false,
-                    "tap_action": {
-                      "action": "toggle"
-                    },
-                    "hold_action": {
-                      "action": "more-info"
-                    },
-                    "card_mod": {
-                      "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
-                    }
-                  }
+                  "type": "heading",
+                  "heading": "Kitchen",
+                  "heading_style": "title",
+                  "icon": "mdi:silverware-fork-knife"
                 },
                 {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "condition": "state",
-                      "entity": "fan.kitchen_fan",
-                      "attribute": "percentage",
-                      "state": "17"
-                    }
-                  ],
-                  "card": {
-                    "type": "custom:mushroom-fan-card",
-                    "entity": "fan.kitchen_fan",
-                    "name": "Speed 1 · gentle breeze",
-                    "secondary_info": "none",
-                    "fill_container": true,
-                    "icon_animation": true,
-                    "show_percentage_control": true,
-                    "show_direction_control": true,
-                    "collapsible_controls": false,
-                    "tap_action": {
-                      "action": "toggle"
-                    },
-                    "hold_action": {
-                      "action": "more-info"
-                    },
+                  "type": "custom:expander-card",
+                  "storage-id": "kitchen-fan-light-card",
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "expanded": false,
+                  "title-card-clickable": true,
+                  "gap": "0em",
+                  "padding": "0em",
+                  "child-padding": "1.5em 0em 0em 0em",
+                  "title-card": {
+                    "type": "heading",
+                    "heading": "Fan Light",
+                    "heading_style": "title",
+                    "icon": "mdi:ceiling-fan-light",
+                    "badges": [
+                      {
+                        "type": "entity",
+                        "entity": "fan.kitchen_fan",
+                        "show_state": true,
+                        "show_icon": false,
+                        "state_content": "percentage"
+                      }
+                    ],
                     "card_mod": {
-                      "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                      "style": ":host {\n  display: block;\n  padding: 28px 8px 16px 8px;\n}\n"
                     }
-                  }
-                },
-                {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "condition": "state",
-                      "entity": "fan.kitchen_fan",
-                      "attribute": "percentage",
-                      "state": "33"
-                    }
-                  ],
-                  "card": {
-                    "type": "custom:mushroom-fan-card",
-                    "entity": "fan.kitchen_fan",
-                    "name": "Speed 2 · light",
-                    "secondary_info": "none",
-                    "fill_container": true,
-                    "icon_animation": true,
-                    "show_percentage_control": true,
-                    "show_direction_control": true,
-                    "collapsible_controls": false,
-                    "tap_action": {
-                      "action": "toggle"
-                    },
-                    "hold_action": {
-                      "action": "more-info"
-                    },
-                    "card_mod": {
-                      "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
-                    }
-                  }
-                },
-                {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "condition": "state",
-                      "entity": "fan.kitchen_fan",
-                      "attribute": "percentage",
-                      "state": "50"
-                    }
-                  ],
-                  "card": {
-                    "type": "custom:mushroom-fan-card",
-                    "entity": "fan.kitchen_fan",
-                    "name": "Speed 3 · medium",
-                    "secondary_info": "none",
-                    "fill_container": true,
-                    "icon_animation": true,
-                    "show_percentage_control": true,
-                    "show_direction_control": true,
-                    "collapsible_controls": false,
-                    "tap_action": {
-                      "action": "toggle"
-                    },
-                    "hold_action": {
-                      "action": "more-info"
-                    },
-                    "card_mod": {
-                      "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
-                    }
-                  }
-                },
-                {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "condition": "state",
-                      "entity": "fan.kitchen_fan",
-                      "attribute": "percentage",
-                      "state": "67"
-                    }
-                  ],
-                  "card": {
-                    "type": "custom:mushroom-fan-card",
-                    "entity": "fan.kitchen_fan",
-                    "name": "Speed 4 · strong",
-                    "secondary_info": "none",
-                    "fill_container": true,
-                    "icon_animation": true,
-                    "show_percentage_control": true,
-                    "show_direction_control": true,
-                    "collapsible_controls": false,
-                    "tap_action": {
-                      "action": "toggle"
-                    },
-                    "hold_action": {
-                      "action": "more-info"
-                    },
-                    "card_mod": {
-                      "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
-                    }
-                  }
-                },
-                {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "condition": "state",
-                      "entity": "fan.kitchen_fan",
-                      "attribute": "percentage",
-                      "state": "83"
-                    }
-                  ],
-                  "card": {
-                    "type": "custom:mushroom-fan-card",
-                    "entity": "fan.kitchen_fan",
-                    "name": "Speed 5 · very strong",
-                    "secondary_info": "none",
-                    "fill_container": true,
-                    "icon_animation": true,
-                    "show_percentage_control": true,
-                    "show_direction_control": true,
-                    "collapsible_controls": false,
-                    "tap_action": {
-                      "action": "toggle"
-                    },
-                    "hold_action": {
-                      "action": "more-info"
-                    },
-                    "card_mod": {
-                      "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
-                    }
-                  }
-                },
-                {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "condition": "state",
-                      "entity": "fan.kitchen_fan",
-                      "attribute": "percentage",
-                      "state": "100"
-                    }
-                  ],
-                  "card": {
-                    "type": "custom:mushroom-fan-card",
-                    "entity": "fan.kitchen_fan",
-                    "name": "Speed 6 · maximum",
-                    "secondary_info": "none",
-                    "fill_container": true,
-                    "icon_animation": true,
-                    "show_percentage_control": true,
-                    "show_direction_control": true,
-                    "collapsible_controls": false,
-                    "tap_action": {
-                      "action": "toggle"
-                    },
-                    "hold_action": {
-                      "action": "more-info"
-                    },
-                    "card_mod": {
-                      "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
-                    }
-                  }
-                },
-                {
-                  "type": "horizontal-stack",
+                  },
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
-                      "layout": "horizontal",
-                      "fill_container": true,
-                      "primary": "{{ 'On' if is_state('fan.kitchen_fan', 'on') else 'Off' }}",
-                      "icon": "mdi:power",
-                      "icon_color": "{{ 'green' if is_state('fan.kitchen_fan', 'on') else 'disabled' }}",
-                      "tap_action": {
-                        "action": "toggle"
-                      },
-                      "card_mod": {
-                        "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
-                      },
-                      "entity": "fan.kitchen_fan"
-                    },
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "layout": "horizontal",
-                      "fill_container": true,
-                      "primary": "{{ {'natural': 'Natural', 'sleep': 'Sleep'}.get(state_attr('fan.kitchen_fan', 'preset_mode'), 'Wind') }}",
-                      "icon": "{{ {'natural': 'mdi:weather-windy', 'sleep': 'mdi:weather-night'}.get(state_attr('fan.kitchen_fan', 'preset_mode'), 'mdi:weather-windy') }}",
-                      "icon_color": "{{ {'natural': 'cyan', 'sleep': 'indigo'}.get(state_attr('fan.kitchen_fan', 'preset_mode'), 'blue-grey') }}",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "button.press",
-                        "target": {
-                          "entity_id": "button.kitchen_fan_wind"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "fan.kitchen_fan",
+                          "state": "off"
                         }
-                      },
-                      "card_mod": {
-                        "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-fan-card",
+                        "entity": "fan.kitchen_fan",
+                        "name": "Fan off · slide to start",
+                        "secondary_info": "none",
+                        "fill_container": true,
+                        "icon_animation": true,
+                        "show_percentage_control": true,
+                        "show_direction_control": true,
+                        "collapsible_controls": false,
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "card_mod": {
+                          "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                        }
                       }
                     },
                     {
-                      "type": "custom:mushroom-template-card",
-                      "layout": "horizontal",
-                      "fill_container": true,
-                      "primary": "Light",
-                      "icon": "mdi:lightbulb",
-                      "icon_color": "blue-grey",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "button.press",
-                        "target": {
-                          "entity_id": "button.kitchen_fan_light"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "fan.kitchen_fan",
+                          "attribute": "percentage",
+                          "state": "17"
                         }
-                      },
-                      "card_mod": {
-                        "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-fan-card",
+                        "entity": "fan.kitchen_fan",
+                        "name": "Speed 1 · gentle breeze",
+                        "secondary_info": "none",
+                        "fill_container": true,
+                        "icon_animation": true,
+                        "show_percentage_control": true,
+                        "show_direction_control": true,
+                        "collapsible_controls": false,
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "card_mod": {
+                          "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                        }
                       }
-                    }
-                  ]
-                },
-                {
-                  "type": "horizontal-stack",
-                  "cards": [
+                    },
                     {
-                      "type": "custom:mushroom-template-card",
-                      "layout": "horizontal",
-                      "fill_container": true,
-                      "primary": "{{ 'Timer' if state_attr('fan.kitchen_fan', 'timer') in ('none', None) else 'Timer ' ~ state_attr('fan.kitchen_fan', 'timer') }}",
-                      "icon": "mdi:timer-outline",
-                      "icon_color": "{{ 'blue-grey' if state_attr('fan.kitchen_fan', 'timer') in ('none', None) else 'cyan' }}",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "button.press",
-                        "target": {
-                          "entity_id": "button.kitchen_fan_timer"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "fan.kitchen_fan",
+                          "attribute": "percentage",
+                          "state": "33"
                         }
-                      },
-                      "card_mod": {
-                        "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-fan-card",
+                        "entity": "fan.kitchen_fan",
+                        "name": "Speed 2 · light",
+                        "secondary_info": "none",
+                        "fill_container": true,
+                        "icon_animation": true,
+                        "show_percentage_control": true,
+                        "show_direction_control": true,
+                        "collapsible_controls": false,
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "card_mod": {
+                          "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                        }
                       }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "fan.kitchen_fan",
+                          "attribute": "percentage",
+                          "state": "50"
+                        }
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-fan-card",
+                        "entity": "fan.kitchen_fan",
+                        "name": "Speed 3 · medium",
+                        "secondary_info": "none",
+                        "fill_container": true,
+                        "icon_animation": true,
+                        "show_percentage_control": true,
+                        "show_direction_control": true,
+                        "collapsible_controls": false,
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "card_mod": {
+                          "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                        }
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "fan.kitchen_fan",
+                          "attribute": "percentage",
+                          "state": "67"
+                        }
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-fan-card",
+                        "entity": "fan.kitchen_fan",
+                        "name": "Speed 4 · strong",
+                        "secondary_info": "none",
+                        "fill_container": true,
+                        "icon_animation": true,
+                        "show_percentage_control": true,
+                        "show_direction_control": true,
+                        "collapsible_controls": false,
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "card_mod": {
+                          "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                        }
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "fan.kitchen_fan",
+                          "attribute": "percentage",
+                          "state": "83"
+                        }
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-fan-card",
+                        "entity": "fan.kitchen_fan",
+                        "name": "Speed 5 · very strong",
+                        "secondary_info": "none",
+                        "fill_container": true,
+                        "icon_animation": true,
+                        "show_percentage_control": true,
+                        "show_direction_control": true,
+                        "collapsible_controls": false,
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "card_mod": {
+                          "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                        }
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "fan.kitchen_fan",
+                          "attribute": "percentage",
+                          "state": "100"
+                        }
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-fan-card",
+                        "entity": "fan.kitchen_fan",
+                        "name": "Speed 6 · maximum",
+                        "secondary_info": "none",
+                        "fill_container": true,
+                        "icon_animation": true,
+                        "show_percentage_control": true,
+                        "show_direction_control": true,
+                        "collapsible_controls": false,
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "card_mod": {
+                          "style": "ha-card { position: relative; background: none; border: none; box-shadow: none; border-radius: 0; }\n.actions { margin-top: 8px; }\nmushroom-state-item {\n  position: absolute; top: 8px; left: calc(var(--spacing, 10px) + 14px);\n  height: var(--control-height, 42px); display: flex; align-items: center; z-index: 2; pointer-events: none;\n  --icon-size: 0px; --icon-symbol-size: 0px; --card-primary-font-size: 13px; --card-secondary-font-size: 10px;\n  --card-primary-line-height: 15px; --card-secondary-line-height: 12px;\n  --card-primary-font-weight: 700; --card-primary-color: #ffffff;\n}\nmushroom-shape-icon { display: none; }"
+                        }
+                      }
+                    },
+                    {
+                      "type": "horizontal-stack",
+                      "cards": [
+                        {
+                          "type": "custom:mushroom-template-card",
+                          "layout": "horizontal",
+                          "fill_container": true,
+                          "primary": "{{ 'On' if is_state('fan.kitchen_fan', 'on') else 'Off' }}",
+                          "icon": "mdi:power",
+                          "icon_color": "{{ 'green' if is_state('fan.kitchen_fan', 'on') else 'disabled' }}",
+                          "tap_action": {
+                            "action": "toggle"
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
+                          },
+                          "entity": "fan.kitchen_fan"
+                        },
+                        {
+                          "type": "custom:mushroom-template-card",
+                          "layout": "horizontal",
+                          "fill_container": true,
+                          "primary": "{{ {'natural': 'Natural', 'sleep': 'Sleep'}.get(state_attr('fan.kitchen_fan', 'preset_mode'), 'Wind') }}",
+                          "icon": "{{ {'natural': 'mdi:weather-windy', 'sleep': 'mdi:weather-night'}.get(state_attr('fan.kitchen_fan', 'preset_mode'), 'mdi:weather-windy') }}",
+                          "icon_color": "{{ {'natural': 'cyan', 'sleep': 'indigo'}.get(state_attr('fan.kitchen_fan', 'preset_mode'), 'blue-grey') }}",
+                          "tap_action": {
+                            "action": "perform-action",
+                            "perform_action": "button.press",
+                            "target": {
+                              "entity_id": "button.kitchen_fan_wind"
+                            }
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
+                          }
+                        },
+                        {
+                          "type": "custom:mushroom-template-card",
+                          "layout": "horizontal",
+                          "fill_container": true,
+                          "primary": "Light",
+                          "icon": "mdi:lightbulb",
+                          "icon_color": "blue-grey",
+                          "tap_action": {
+                            "action": "perform-action",
+                            "perform_action": "button.press",
+                            "target": {
+                              "entity_id": "button.kitchen_fan_light"
+                            }
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "horizontal-stack",
+                      "cards": [
+                        {
+                          "type": "custom:mushroom-template-card",
+                          "layout": "horizontal",
+                          "fill_container": true,
+                          "primary": "{{ 'Timer' if state_attr('fan.kitchen_fan', 'timer') in ('none', None) else 'Timer ' ~ state_attr('fan.kitchen_fan', 'timer') }}",
+                          "icon": "mdi:timer-outline",
+                          "icon_color": "{{ 'blue-grey' if state_attr('fan.kitchen_fan', 'timer') in ('none', None) else 'cyan' }}",
+                          "tap_action": {
+                            "action": "perform-action",
+                            "perform_action": "button.press",
+                            "target": {
+                              "entity_id": "button.kitchen_fan_timer"
+                            }
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  background: none; border: none; box-shadow: none; border-radius: 0;\n  --icon-size: 28px; --icon-symbol-size: 18px; --spacing: 6px;\n  --card-primary-font-size: 11px; --card-primary-line-height: 14px;\n}"
+                          }
+                        }
+                      ]
                     }
-                  ]
+                  ],
+                  "card_mod": {
+                    "style": "{% set on = is_state('fan.kitchen_fan', 'on') %}\nha-card {\n  overflow: hidden;\n  {% if on %}\n  border: 2px solid rgba(0, 188, 212, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if on %}\n  background: rgba(0, 188, 212, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
+                  }
                 }
-              ],
-              "card_mod": {
-                "style": "{% set on = is_state('fan.kitchen_fan', 'on') %}\nha-card {\n  overflow: hidden;\n  {% if on %}\n  border: 2px solid rgba(0, 188, 212, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if on %}\n  background: rgba(0, 188, 212, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
-              }
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "cards": [
-            {
-              "type": "heading",
-              "heading": "Outside",
-              "heading_style": "title",
-              "icon": "mdi:tree-outline"
+              ]
             },
             {
-              "type": "tile",
-              "entity": "switch.sonoff_10014c209d_1",
-              "name": "Front light",
-              "icon": "mdi:outdoor-lamp",
-              "color": "amber",
-              "tap_action": {
-                "action": "toggle"
-              },
-              "icon_tap_action": {
-                "action": "more-info"
-              }
-            },
-            {
-              "type": "tile",
-              "entity": "switch.sonoff_1000eff333",
-              "name": "Irrigation",
-              "icon": "mdi:sprinkler-variant",
-              "color": "cyan",
-              "tap_action": {
-                "action": "toggle"
-              },
-              "icon_tap_action": {
-                "action": "more-info"
-              }
-            },
-            {
-              "type": "tile",
-              "entity": "switch.sonoff_10014c1f48_1",
-              "name": "Water pump",
-              "icon": "mdi:water-pump",
-              "color": "blue",
-              "tap_action": {
-                "action": "toggle"
-              },
-              "icon_tap_action": {
-                "action": "more-info"
-              },
-              "visibility": [
+              "type": "grid",
+              "cards": [
                 {
-                  "condition": "state",
+                  "type": "heading",
+                  "heading": "Outside",
+                  "heading_style": "title",
+                  "icon": "mdi:tree-outline"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.sonoff_10014c209d_1",
+                  "name": "Front light",
+                  "icon": "mdi:outdoor-lamp",
+                  "color": "amber",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "icon_tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.sonoff_1000eff333",
+                  "name": "Irrigation",
+                  "icon": "mdi:sprinkler-variant",
+                  "color": "cyan",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "icon_tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "tile",
                   "entity": "switch.sonoff_10014c1f48_1",
-                  "state_not": "unavailable"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "cards": [
-            {
-              "type": "heading",
-              "heading": "Power",
-              "heading_style": "title",
-              "icon": "mdi:lightning-bolt-circle"
-            },
-            {
-              "type": "tile",
-              "entity": "sensor.cb_ground_floor_power",
-              "name": "Ground floor",
-              "icon": "mdi:home-floor-g",
-              "color": "indigo",
-              "grid_options": {
-                "columns": "full"
-              },
-              "tap_action": {
-                "action": "none"
-              },
-              "icon_tap_action": {
-                "action": "none"
-              },
-              "hold_action": {
-                "action": "none"
-              },
-              "double_tap_action": {
-                "action": "none"
-              }
-            },
-            {
-              "type": "tile",
-              "entity": "switch.mosquito_liquid",
-              "name": "Mosquito repellent",
-              "icon": "mdi:spray",
-              "color": "purple",
-              "tap_action": {
-                "action": "toggle"
-              },
-              "icon_tap_action": {
-                "action": "more-info"
-              }
-            },
-            {
-              "type": "tile",
-              "entity": "sensor.bike_charger_power",
-              "name": "Bike charger",
-              "icon": "mdi:bicycle-electric",
-              "color": "light-blue",
-              "grid_options": {
-                "columns": 6
-              }
-            },
-            {
-              "type": "tile",
-              "entity": "sensor.mosquito_repellent_power",
-              "name": "Chest freezer",
-              "icon": "mdi:fridge-industrial-outline",
-              "color": "light-blue",
-              "grid_options": {
-                "columns": 6
-              }
-            },
-            {
-              "type": "tile",
-              "entity": "sensor.refrigerator_power",
-              "name": "Fridge",
-              "icon": "mdi:fridge-outline",
-              "color": "light-blue",
-              "grid_options": {
-                "columns": 6
-              }
-            },
-            {
-              "type": "tile",
-              "entity": "sensor.kitchen_ih_cooker_power",
-              "name": "IH Cooker"
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "visibility": [
-            {
-              "condition": "or",
-              "conditions": [
-                {
-                  "condition": "state",
-                  "entity": "media_player.mibox3",
-                  "state_not": [
-                    "unavailable",
-                    "off"
-                  ]
-                },
-                {
-                  "condition": "state",
-                  "entity": "media_player.l50p8",
-                  "state_not": [
-                    "unavailable",
-                    "off"
-                  ]
-                }
-              ]
-            }
-          ],
-          "cards": [
-            {
-              "type": "heading",
-              "heading": "Media",
-              "heading_style": "title",
-              "icon": "mdi:television-play"
-            },
-            {
-              "type": "custom:google-tv-remote-card",
-              "entities": [
-                {
-                  "entity": "media_player.mibox3",
-                  "name": "Kitchen"
-                },
-                {
-                  "entity": "media_player.living_room_50p8",
-                  "name": "Living room"
-                }
-              ],
-              "rows": [
-                [
-                  "power",
-                  "source",
-                  "home",
-                  "back"
-                ],
-                "dpad",
-                {
-                  "volume": "slider"
-                },
-                {
-                  "apps": [
-                    "youtube"
+                  "name": "Water pump",
+                  "icon": "mdi:water-pump",
+                  "color": "blue",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "icon_tap_action": {
+                    "action": "more-info"
+                  },
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity": "switch.sonoff_10014c1f48_1",
+                      "state_not": "unavailable"
+                    }
                   ]
                 }
               ]
             },
             {
-              "type": "media-control",
-              "entity": "media_player.l50p8",
-              "grid_options": {
-                "columns": 12
-              },
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Power",
+                  "heading_style": "title",
+                  "icon": "mdi:lightning-bolt-circle"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cb_ground_floor_power",
+                  "name": "Ground floor",
+                  "icon": "mdi:home-floor-g",
+                  "color": "indigo",
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "icon_tap_action": {
+                    "action": "none"
+                  },
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "double_tap_action": {
+                    "action": "none"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.mosquito_liquid",
+                  "name": "Mosquito repellent",
+                  "icon": "mdi:spray",
+                  "color": "purple",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "icon_tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.bike_charger_power",
+                  "name": "Bike charger",
+                  "icon": "mdi:bicycle-electric",
+                  "color": "light-blue",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.mosquito_repellent_power",
+                  "name": "Chest freezer",
+                  "icon": "mdi:fridge-industrial-outline",
+                  "color": "light-blue",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.refrigerator_power",
+                  "name": "Fridge",
+                  "icon": "mdi:fridge-outline",
+                  "color": "light-blue",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.kitchen_ih_cooker_current",
+                  "name": "IH Cooker",
+                  "vertical": false,
+                  "features_position": "bottom"
+                }
+              ]
+            },
+            {
+              "type": "grid",
               "visibility": [
                 {
-                  "condition": "state",
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "media_player.mibox3",
+                      "state_not": [
+                        "unavailable",
+                        "off"
+                      ]
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "media_player.l50p8",
+                      "state_not": [
+                        "unavailable",
+                        "off"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Media",
+                  "heading_style": "title",
+                  "icon": "mdi:television-play"
+                },
+                {
+                  "type": "custom:google-tv-remote-card",
+                  "entities": [
+                    {
+                      "entity": "media_player.mibox3",
+                      "name": "Kitchen"
+                    },
+                    {
+                      "entity": "media_player.living_room_50p8",
+                      "name": "Living room"
+                    }
+                  ],
+                  "rows": [
+                    [
+                      "power",
+                      "source",
+                      "home",
+                      "back"
+                    ],
+                    "dpad",
+                    {
+                      "volume": "slider"
+                    },
+                    {
+                      "apps": [
+                        "youtube"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "media-control",
                   "entity": "media_player.l50p8",
-                  "state_not": [
-                    "unavailable",
-                    "off"
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity": "media_player.l50p8",
+                      "state_not": [
+                        "unavailable",
+                        "off"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:expander-card",
+                  "storage-id": "youtube-music-card",
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "expanded": false,
+                  "title-card-clickable": true,
+                  "gap": "0em",
+                  "padding": "0em",
+                  "child-padding": "0.5em 0em 0em 0em",
+                  "title-card": {
+                    "type": "heading",
+                    "heading": "YouTube Music",
+                    "heading_style": "title",
+                    "icon": "mdi:youtube",
+                    "badges": [
+                      {
+                        "type": "entity",
+                        "entity": "media_player.youtube_owntone",
+                        "show_state": true,
+                        "show_icon": false
+                      }
+                    ]
+                  },
+                  "cards": [
+                    {
+                      "type": "custom:ytb-owntone-card",
+                      "max_height": 240,
+                      "grid_options": {
+                        "columns": "full"
+                      }
+                    }
                   ]
                 }
               ]
             }
-          ]
-        }
-      ],
-      "cards": [],
-      "subview": false,
-      "max_columns": 3,
-      "badges": [
-        {
-          "type": "custom:decluttering-card",
-          "template": "power_summary",
-          "variables": [
+          ],
+          "cards": [],
+          "subview": false,
+          "max_columns": 3,
+          "badges": [
             {
-              "name": ""
-            },
-            {
-              "prefix": "cb_ground_floor"
-            },
-            {
-              "icon": "mdi:home-floor-g"
+              "type": "custom:decluttering-card",
+              "template": "power_summary",
+              "variables": [
+                {
+                  "name": ""
+                },
+                {
+                  "prefix": "cb_ground_floor"
+                },
+                {
+                  "icon": "mdi:home-floor-g"
+                }
+              ],
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/lovelace/home"
+              }
             }
           ],
-          "grid_options": {
-            "columns": 6
-          },
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/home"
-          }
-        }
-      ],
-      "header": {}
-    },
-    {
-      "type": "sections",
-      "title": "Floor 1",
-      "path": "floor-1",
-      "icon": "mdi:home-floor-1",
-      "dense_section_placement": false,
-      "top_margin": false,
-      "sections": [
+          "header": {}
+        },
         {
-          "type": "grid",
-          "cards": [
+          "type": "sections",
+          "title": "Floor 1",
+          "path": "floor-1",
+          "icon": "mdi:home-floor-1",
+          "dense_section_placement": false,
+          "top_margin": false,
+          "sections": [
             {
-              "type": "custom:expander-card",
-              "storage-id": "room-1-1-ac-card",
-              "grid_options": {
-                "columns": 12
-              },
-              "expanded": false,
-              "title-card-clickable": true,
-              "gap": "0em",
-              "padding": "0em",
-              "child-padding": "0em",
-              "title-card": {
-                "type": "heading",
-                "heading": "Room 1.1 AC",
-                "heading_style": "title",
-                "icon": "mdi:air-conditioner",
-                "badges": [
-                  {
-                    "type": "entity",
-                    "show_state": true,
-                    "show_icon": true,
-                    "entity": "sensor.room_1_1_toshiba_ac_1_1_outdoor_temperature",
-                    "icon": "mdi:home-thermometer-outline"
-                  }
-                ],
-                "card_mod": {
-                  "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
-                }
-              },
+              "type": "grid",
               "cards": [
                 {
-                  "type": "thermostat",
-                  "entity": "climate.room_1_1_toshiba_ac_1_1_toshiba_air_conditioner",
-                  "name": "",
-                  "features": [
+                  "type": "custom:expander-card",
+                  "storage-id": "room-1-1-ac-card",
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "expanded": false,
+                  "title-card-clickable": true,
+                  "gap": "0em",
+                  "padding": "0em",
+                  "child-padding": "0em",
+                  "title-card": {
+                    "type": "heading",
+                    "heading": "Room 1.1 AC",
+                    "heading_style": "title",
+                    "icon": "mdi:air-conditioner",
+                    "badges": [
+                      {
+                        "type": "entity",
+                        "show_state": true,
+                        "show_icon": true,
+                        "entity": "sensor.room_1_1_toshiba_ac_1_1_outdoor_temperature",
+                        "icon": "mdi:home-thermometer-outline"
+                      }
+                    ],
+                    "card_mod": {
+                      "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
+                    }
+                  },
+                  "cards": [
                     {
-                      "type": "climate-hvac-modes"
-                    },
-                    {
-                      "style": "icons",
-                      "type": "climate-fan-modes",
-                      "fan_modes": [
-                        "auto",
-                        "low",
-                        "medium",
-                        "high"
-                      ]
+                      "type": "thermostat",
+                      "entity": "climate.room_1_1_toshiba_ac_1_1_toshiba_air_conditioner",
+                      "name": "",
+                      "features": [
+                        {
+                          "type": "climate-hvac-modes"
+                        },
+                        {
+                          "style": "icons",
+                          "type": "climate-fan-modes",
+                          "fan_modes": [
+                            "auto",
+                            "low",
+                            "medium",
+                            "high"
+                          ]
+                        }
+                      ],
+                      "card_mod": {
+                        "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
+                      }
                     }
                   ],
                   "card_mod": {
-                    "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
+                    "style": "{% set s = states('climate.room_1_1_toshiba_ac_1_1_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
                   }
                 }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:expander-card",
+                  "storage-id": "room-1-2-ac-card",
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "expanded": false,
+                  "title-card-clickable": true,
+                  "gap": "0em",
+                  "padding": "0em",
+                  "child-padding": "0em",
+                  "title-card": {
+                    "type": "heading",
+                    "heading": "Room 1.2 AC",
+                    "heading_style": "title",
+                    "icon": "mdi:air-conditioner",
+                    "badges": [
+                      {
+                        "type": "entity",
+                        "show_state": true,
+                        "show_icon": true,
+                        "entity": "sensor.room_1_2_toshiba_ac_1_2_outdoor_temperature",
+                        "icon": "mdi:home-thermometer-outline"
+                      }
+                    ],
+                    "card_mod": {
+                      "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
+                    }
+                  },
+                  "cards": [
+                    {
+                      "type": "thermostat",
+                      "entity": "climate.room_1_2_toshiba_ac_1_2_toshiba_air_conditioner",
+                      "name": "",
+                      "features": [
+                        {
+                          "type": "climate-hvac-modes"
+                        },
+                        {
+                          "style": "icons",
+                          "type": "climate-fan-modes",
+                          "fan_modes": [
+                            "auto",
+                            "low",
+                            "medium",
+                            "high"
+                          ]
+                        }
+                      ],
+                      "card_mod": {
+                        "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
+                      }
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "{% set s = states('climate.room_1_2_toshiba_ac_1_2_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
+                  }
+                }
+              ]
+            }
+          ],
+          "cards": [],
+          "max_columns": 3,
+          "badges": [
+            {
+              "type": "custom:decluttering-card",
+              "template": "power_summary",
+              "variables": [
+                {
+                  "name": ""
+                },
+                {
+                  "prefix": "cb_floor_1"
+                },
+                {
+                  "icon": "mdi:home-floor-1"
+                }
               ],
-              "card_mod": {
-                "style": "{% set s = states('climate.room_1_1_toshiba_ac_1_1_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/lovelace/home"
               }
             }
           ]
         },
         {
-          "type": "grid",
-          "cards": [
+          "type": "sections",
+          "title": "Floor 2",
+          "path": "floor-2",
+          "icon": "mdi:home-floor-2",
+          "dense_section_placement": false,
+          "top_margin": false,
+          "sections": [
             {
-              "type": "custom:expander-card",
-              "storage-id": "room-1-2-ac-card",
-              "grid_options": {
-                "columns": 12
-              },
-              "expanded": false,
-              "title-card-clickable": true,
-              "gap": "0em",
-              "padding": "0em",
-              "child-padding": "0em",
-              "title-card": {
-                "type": "heading",
-                "heading": "Room 1.2 AC",
-                "heading_style": "title",
-                "icon": "mdi:air-conditioner",
-                "badges": [
-                  {
-                    "type": "entity",
-                    "show_state": true,
-                    "show_icon": true,
-                    "entity": "sensor.room_1_2_toshiba_ac_1_2_outdoor_temperature",
-                    "icon": "mdi:home-thermometer-outline"
-                  }
-                ],
-                "card_mod": {
-                  "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
-                }
-              },
+              "type": "grid",
               "cards": [
                 {
-                  "type": "thermostat",
-                  "entity": "climate.room_1_2_toshiba_ac_1_2_toshiba_air_conditioner",
-                  "name": "",
-                  "features": [
+                  "type": "custom:expander-card",
+                  "storage-id": "room-2-1-ac-card",
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "expanded": false,
+                  "title-card-clickable": true,
+                  "gap": "0em",
+                  "padding": "0em",
+                  "child-padding": "0em",
+                  "title-card": {
+                    "type": "heading",
+                    "heading": "Room 2.1 AC",
+                    "heading_style": "title",
+                    "icon": "mdi:air-conditioner",
+                    "badges": [
+                      {
+                        "type": "entity",
+                        "show_state": true,
+                        "show_icon": true,
+                        "entity": "sensor.room_2_1_toshiba_ac_2_1_outdoor_temperature",
+                        "icon": "mdi:home-thermometer-outline"
+                      }
+                    ],
+                    "card_mod": {
+                      "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
+                    }
+                  },
+                  "cards": [
                     {
-                      "type": "climate-hvac-modes"
-                    },
-                    {
-                      "style": "icons",
-                      "type": "climate-fan-modes",
-                      "fan_modes": [
-                        "auto",
-                        "low",
-                        "medium",
-                        "high"
-                      ]
+                      "type": "thermostat",
+                      "entity": "climate.room_2_1_toshiba_ac_2_1_toshiba_air_conditioner",
+                      "name": "",
+                      "features": [
+                        {
+                          "type": "climate-hvac-modes"
+                        },
+                        {
+                          "style": "icons",
+                          "type": "climate-fan-modes",
+                          "fan_modes": [
+                            "auto",
+                            "low",
+                            "medium",
+                            "high"
+                          ]
+                        }
+                      ],
+                      "card_mod": {
+                        "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
+                      }
                     }
                   ],
                   "card_mod": {
-                    "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
+                    "style": "{% set s = states('climate.room_2_1_toshiba_ac_2_1_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
                   }
                 }
-              ],
-              "card_mod": {
-                "style": "{% set s = states('climate.room_1_2_toshiba_ac_1_2_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
-              }
-            }
-          ]
-        }
-      ],
-      "cards": [],
-      "max_columns": 3,
-      "badges": [
-        {
-          "type": "custom:decluttering-card",
-          "template": "power_summary",
-          "variables": [
-            {
-              "name": ""
+              ]
             },
             {
-              "prefix": "cb_floor_1"
-            },
-            {
-              "icon": "mdi:home-floor-1"
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:expander-card",
+                  "storage-id": "room-2-2-ac-card",
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "expanded": false,
+                  "title-card-clickable": true,
+                  "gap": "0em",
+                  "padding": "0em",
+                  "child-padding": "0em",
+                  "title-card": {
+                    "type": "heading",
+                    "heading": "Room 2.2 AC",
+                    "heading_style": "title",
+                    "icon": "mdi:air-conditioner",
+                    "badges": [
+                      {
+                        "type": "entity",
+                        "show_state": true,
+                        "show_icon": true,
+                        "entity": "sensor.room_2_2_toshiba_ac_2_2_outdoor_temperature",
+                        "icon": "mdi:home-thermometer-outline"
+                      }
+                    ],
+                    "card_mod": {
+                      "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
+                    }
+                  },
+                  "cards": [
+                    {
+                      "type": "thermostat",
+                      "entity": "climate.room_2_2_toshiba_ac_2_2_toshiba_air_conditioner",
+                      "name": "",
+                      "features": [
+                        {
+                          "type": "climate-hvac-modes"
+                        },
+                        {
+                          "style": "icons",
+                          "type": "climate-fan-modes",
+                          "fan_modes": [
+                            "auto",
+                            "low",
+                            "medium",
+                            "high"
+                          ]
+                        }
+                      ],
+                      "card_mod": {
+                        "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
+                      }
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "{% set s = states('climate.room_2_2_toshiba_ac_2_2_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
+                  }
+                }
+              ]
             }
           ],
-          "grid_options": {
-            "columns": 6
-          },
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/home"
-          }
-        }
-      ]
-    },
-    {
-      "type": "sections",
-      "title": "Floor 2",
-      "path": "floor-2",
-      "icon": "mdi:home-floor-2",
-      "dense_section_placement": false,
-      "top_margin": false,
-      "sections": [
-        {
-          "type": "grid",
-          "cards": [
+          "cards": [],
+          "max_columns": 3,
+          "badges": [
             {
-              "type": "custom:expander-card",
-              "storage-id": "room-2-1-ac-card",
-              "grid_options": {
-                "columns": 12
-              },
-              "expanded": false,
-              "title-card-clickable": true,
-              "gap": "0em",
-              "padding": "0em",
-              "child-padding": "0em",
-              "title-card": {
-                "type": "heading",
-                "heading": "Room 2.1 AC",
-                "heading_style": "title",
-                "icon": "mdi:air-conditioner",
-                "badges": [
-                  {
-                    "type": "entity",
-                    "show_state": true,
-                    "show_icon": true,
-                    "entity": "sensor.room_2_1_toshiba_ac_2_1_outdoor_temperature",
-                    "icon": "mdi:home-thermometer-outline"
-                  }
-                ],
-                "card_mod": {
-                  "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
-                }
-              },
-              "cards": [
+              "type": "custom:decluttering-card",
+              "template": "power_summary",
+              "variables": [
                 {
-                  "type": "thermostat",
-                  "entity": "climate.room_2_1_toshiba_ac_2_1_toshiba_air_conditioner",
-                  "name": "",
-                  "features": [
-                    {
-                      "type": "climate-hvac-modes"
-                    },
-                    {
-                      "style": "icons",
-                      "type": "climate-fan-modes",
-                      "fan_modes": [
-                        "auto",
-                        "low",
-                        "medium",
-                        "high"
-                      ]
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
-                  }
+                  "name": ""
+                },
+                {
+                  "prefix": "cb_floor_2"
+                },
+                {
+                  "icon": "mdi:home-floor-2"
                 }
               ],
-              "card_mod": {
-                "style": "{% set s = states('climate.room_2_1_toshiba_ac_2_1_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/lovelace/home"
               }
             }
           ]
         },
         {
-          "type": "grid",
-          "cards": [
+          "type": "sections",
+          "title": "Terrace",
+          "path": "terrace",
+          "icon": "mdi:home-roof",
+          "sections": [
             {
-              "type": "custom:expander-card",
-              "storage-id": "room-2-2-ac-card",
-              "grid_options": {
-                "columns": 12
-              },
-              "expanded": false,
-              "title-card-clickable": true,
-              "gap": "0em",
-              "padding": "0em",
-              "child-padding": "0em",
-              "title-card": {
-                "type": "heading",
-                "heading": "Room 2.2 AC",
-                "heading_style": "title",
-                "icon": "mdi:air-conditioner",
-                "badges": [
-                  {
-                    "type": "entity",
-                    "show_state": true,
-                    "show_icon": true,
-                    "entity": "sensor.room_2_2_toshiba_ac_2_2_outdoor_temperature",
-                    "icon": "mdi:home-thermometer-outline"
-                  }
-                ],
-                "card_mod": {
-                  "style": ":host {\n  display: block;\n  padding: 16px 16px 16px 16px;\n}\n"
-                }
-              },
+              "type": "grid",
               "cards": [
                 {
-                  "type": "thermostat",
-                  "entity": "climate.room_2_2_toshiba_ac_2_2_toshiba_air_conditioner",
-                  "name": "",
-                  "features": [
-                    {
-                      "type": "climate-hvac-modes"
-                    },
-                    {
-                      "style": "icons",
-                      "type": "climate-fan-modes",
-                      "fan_modes": [
-                        "auto",
-                        "low",
-                        "medium",
-                        "high"
-                      ]
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card { background: none; border: none; box-shadow: none; border-radius: 0; }\nha-state-control-climate-temperature { zoom: 0.939; }\n"
-                  }
+                  "type": "tile",
+                  "entity": "switch.sonoff_1000eff333"
                 }
-              ],
-              "card_mod": {
-                "style": "{% set s = states('climate.room_2_2_toshiba_ac_2_2_toshiba_air_conditioner') %}\n{% set c = {'cool':'33,150,243','dry':'255,193,7','fan_only':'0,150,136','auto':'156,39,176','heat':'244,67,54'}.get(s) %}\nha-card {\n  overflow: hidden;\n  {% if c %}\n  border: 2px solid rgba({{ c }}, 0.85);\n  {% endif %}\n}\n.title-card-header {\n  {% if c %}\n  background: rgba({{ c }}, 0.22) !important;\n  {% endif %}\n}\n.title-card-container {\n  background: none !important;\n}\nbutton.header, .header {\n  background: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  border-radius: 0 !important;\n  margin: 0 !important;\n}\n"
-              }
-            }
-          ]
-        }
-      ],
-      "cards": [],
-      "max_columns": 3,
-      "badges": [
-        {
-          "type": "custom:decluttering-card",
-          "template": "power_summary",
-          "variables": [
-            {
-              "name": ""
-            },
-            {
-              "prefix": "cb_floor_2"
-            },
-            {
-              "icon": "mdi:home-floor-2"
+              ]
             }
           ],
-          "grid_options": {
-            "columns": 6
-          },
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/home"
-          }
+          "dense_section_placement": true,
+          "top_margin": true,
+          "cards": [],
+          "max_columns": 3,
+          "badges": []
         }
       ]
-    },
-    {
-      "type": "sections",
-      "title": "Terrace",
-      "path": "terrace",
-      "icon": "mdi:home-roof",
-      "sections": [
-        {
-          "type": "grid",
-          "cards": [
-            {
-              "type": "tile",
-              "entity": "switch.sonoff_1000eff333"
-            }
-          ]
-        }
-      ],
-      "dense_section_placement": true,
-      "top_margin": true,
-      "cards": [],
-      "max_columns": 3,
-      "badges": []
     }
-  ]
+  }
 }

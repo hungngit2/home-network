@@ -273,10 +273,12 @@
   conditions: []
   actions:
   - variables:
-      percentage: '{{ ((state_attr(''fan.kitchen_fan'', ''next_speed'') | int(2))
-        * 100 / 6) | round(0) }}'
+      percentage: '{{ (int(3) * 100 / 6) | round(0) }}'
   - delay:
-      seconds: 2
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
   - action: fan.turn_on
     target:
       entity_id: fan.kitchen_fan
